@@ -1,0 +1,8 @@
+# Настройки сборки для Netlify (дублируют то, что указано в UI, —
+# так конфигурация хранится в репозитории и одинакова для всех деплоев).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
