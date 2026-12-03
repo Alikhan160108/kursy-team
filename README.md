@@ -2,7 +2,7 @@
 
 Фронтенд на **React + Vite** с роутингом (`react-router-dom`).
 
-🌐 **Сайт:** https://kursy-team.netlify.app
+🌐 **Сайт:** https://kursy-team-project.netlify.app
 
 Страницы:
 
@@ -48,8 +48,8 @@ git push -u origin feature/my-change
 
 Хостинг — **Netlify**, репозиторий подключён к нему напрямую.
 
-- **Продакшен:** каждый merge в `main` автоматически запускает сборку (`npm run build`), и папка `dist` выкладывается на https://kursy-team.netlify.app.
-- **Deploy Preview:** для каждого Pull Request Netlify собирает отдельную версию сайта и оставляет ссылку на неё в PR (вида `https://deploy-preview-<номер>--kursy-team.netlify.app`). Так изменения можно проверить до merge.
+- **Продакшен:** каждый merge в `main` автоматически запускает сборку (`npm run build`), и папка `dist` выкладывается на https://kursy-team-project.netlify.app.
+- **Deploy Preview:** для каждого Pull Request Netlify собирает отдельную версию сайта и оставляет ссылку на неё в PR (вида `https://deploy-preview-<номер>--kursy-team-project.netlify.app`). Так изменения можно проверить до merge.
 - **Настройки сборки** лежат в [`netlify.toml`](netlify.toml): build command `npm run build`, publish directory `dist`, Node 22.
 - **SPA-роутинг:** файл [`public/_redirects`](public/_redirects) (`/* /index.html 200`) отдаёт `index.html` на любой путь. Поэтому `/register` и `/login` открываются по прямой ссылке и при обновлении страницы, без ошибки 404.
 
