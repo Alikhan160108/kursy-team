@@ -17,7 +17,7 @@
 Нужен [Node.js](https://nodejs.org/) 20.19+ (рекомендуется 22 LTS).
 
 ```bash
-git clone https://github.com/<team-account>/kursy-team.git
+git clone https://github.com/Alikhan160108/kursy-team.git
 cd kursy-team
 npm install
 npm run dev        # dev-сервер на http://localhost:5173
