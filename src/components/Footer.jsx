@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="muted footer-about">
-            Онлайн-школа программирования. Учим с нуля до первой работы в IT — с наставниками и реальными проектами.
+            Онлайн-школа программирования в Казахстане. Учим с нуля до первой работы в IT — с наставниками и реальными проектами.
           </p>
         </div>
         <div>
@@ -26,8 +26,10 @@ export default function Footer() {
         </div>
         <div>
           <h4>Контакты</h4>
+          <a href="tel:+77000000000">+7 (700) 000-00-00</a>
           <a href="mailto:hello@kursy.example">hello@kursy.example</a>
-          <span className="muted">Ежедневно 9:00–21:00</span>
+          <span className="muted">Алматы · Астана</span>
+          <span className="muted">Ежедневно 9:00–21:00 (время Астаны)</span>
         </div>
       </div>
       <div className="container footer-bottom muted">

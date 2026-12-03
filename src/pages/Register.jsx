@@ -13,6 +13,31 @@ function strength(pw) {
 }
 const strengthLabel = ['Слишком простой', 'Слабый', 'Средний', 'Хороший', 'Отличный']
 
+// Казахстанский мобильный: +7 (7xx) xxx-xx-xx.
+// Значение с «+» уже содержит код страны; «8…» превращается в «+7…»; иначе +7 добавляется сам.
+const phoneDigits = (v) => {
+  const raw = v.trim()
+  let d = raw.replace(/\D/g, '')
+  if (!raw.startsWith('+')) {
+    if (d.startsWith('8')) d = '7' + d.slice(1)
+    else if (d) d = '7' + d
+  }
+  return d.slice(0, 11)
+}
+function formatPhone(v) {
+  const d = phoneDigits(v)
+  if (!d) return ''
+  if (d.length === 1) return '+7 '
+  let out = '+7 (' + d.slice(1, 4)
+  if (d.length > 4) out += ') ' + d.slice(4, 7)
+  if (d.length > 7) out += '-' + d.slice(7, 9)
+  if (d.length > 9) out += '-' + d.slice(9, 11)
+  return out
+}
+const hasPhone = (v) => phoneDigits(v).length > 1
+// Коды мобильных операторов РК: 700–709, 747, 750–759, 760–769, 770–779
+const isKzMobile = (v) => /^7(70\d|747|75\d|76\d|77\d)\d{7}$/.test(phoneDigits(v))
+
 const aside = (
   <>
     <span className="eyebrow">Бесплатный старт</span>
@@ -22,18 +47,19 @@ const aside = (
       <li>Наставник ответит на вопросы в чате</li>
       <li>Прогресс и сертификаты в личном кабинете</li>
     </ul>
-    <div className="aside-note muted">Уже 12 000+ студентов учатся с нами</div>
+    <div className="aside-note muted">Уже 12 000+ студентов из всех регионов Казахстана</div>
   </>
 )
 
 export default function Register() {
-  const [form, setForm] = useState({ name: '', email: '', course: '', password: '', confirm: '', agree: false })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', course: '', password: '', confirm: '', agree: false })
   const [touched, setTouched] = useState({})
   const [done, setDone] = useState(false)
 
   const errors = {
     name: form.name.trim().length < 2 ? 'Введите имя' : '',
     email: !isEmail(form.email) ? 'Введите корректный email' : '',
+    phone: hasPhone(form.phone) && !isKzMobile(form.phone) ? 'Номер в формате +7 (7xx) xxx-xx-xx' : '',
     password: form.password.length < 8 ? 'Минимум 8 символов' : '',
     confirm: form.confirm !== form.password || !form.confirm ? 'Пароли не совпадают' : '',
     agree: !form.agree ? 'Нужно согласие' : '',
@@ -46,7 +72,7 @@ export default function Register() {
 
   const submit = (e) => {
     e.preventDefault()
-    setTouched({ name: true, email: true, password: true, confirm: true, agree: true })
+    setTouched({ name: true, email: true, phone: true, password: true, confirm: true, agree: true })
     if (valid) setDone(true)
   }
 
@@ -74,6 +100,21 @@ export default function Register() {
         </Field>
         <Field label="Email" error={err('email')}>
           <input type="email" value={form.email} onChange={set('email')} onBlur={blur('email')} placeholder="you@example.com" autoComplete="email" />
+        </Field>
+        <Field label="Телефон" error={err('phone')} hint="Необязательно — для связи с куратором">
+          <input
+            type="tel"
+            inputMode="tel"
+            value={form.phone}
+            onChange={(e) => setForm({ ...form, phone: formatPhone(e.target.value) })}
+            onFocus={() => { if (!form.phone) setForm({ ...form, phone: '+7 ' }) }}
+            onBlur={() => {
+              if (!hasPhone(form.phone)) setForm({ ...form, phone: '' })
+              setTouched({ ...touched, phone: true })
+            }}
+            placeholder="+7 (7__) ___-__-__"
+            autoComplete="tel"
+          />
         </Field>
         <Field label="Интересующий курс" hint="Необязательно — можно выбрать позже">
           <select value={form.course} onChange={set('course')}>

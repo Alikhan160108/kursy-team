@@ -138,6 +138,7 @@ p { margin: 0; }
 .course-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
 .price { font-size: 19px; font-weight: 800; }
 .old-price { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+.installment { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--ok); }
 
 /* ========== Features / steps / reviews ========== */
 .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
